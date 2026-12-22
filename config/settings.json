@@ -1,0 +1,12 @@
+{
+  "nmap": {
+    "stats_every": "2s"
+  },
+  "sqlmap": {
+    "batch": true,
+    "default_flags": ["--banner", "--current-user", "--current-db"]
+  },
+  "web": {
+    "timeout": 10
+  }
+}
