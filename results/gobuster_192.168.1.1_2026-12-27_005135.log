@@ -1,2 +1,0 @@
-# Gizli qovluq və fayllar wordlist ilə axtarılır.
-# gobuster dir -u http://192.168.1.1 -w /usr/share/wordlists/dirb/common.txt -q
