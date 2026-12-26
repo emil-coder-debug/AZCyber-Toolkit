@@ -6,9 +6,9 @@ import subprocess
 import sys
 
 from modules.common import G, Y, C, R, N, B, alet_var, sudo_ile, config_yukle, ROOT_DIR
-from modules import nmap, nikto, sqlmap, web_scanner, reports
+from modules import nmap, nikto, sqlmap, web_scanner, reports, gobuster, ffuf, whatweb, dnsrecon, enum4linux, wafw00f, wpscan, hydra, searchsploit, testssl
 
-ALETLER = ["nmap", "nikto", "sqlmap", "curl"]
+ALETLER = ["nmap", "nikto", "sqlmap", "curl", "gobuster", "ffuf", "whatweb", "dnsrecon", "enum4linux-ng", "wafw00f", "wpscan", "hydra", "searchsploit", "testssl"]
 
 BANNER = [
     r"    _    _____   ____      _                _____           _ _    _ _   ",
@@ -121,6 +121,12 @@ def web_menyu():
         ("Nikto", hedefli(lambda: nikto.isle(hedef))),
         ("HTTP Header analizi", hedefli(lambda: web_scanner.header_isle(hedef))),
         ("SSL/TLS yoxlaması", hedefli(lambda: web_scanner.ssl_isle(hedef))),
+        ("SSL/TLS yoxlaması (testssl.sh)", hedefli(lambda: testssl.isle(hedef))),
+        ("Gobuster (qovluq axtarışı)", hedefli(lambda: gobuster.isle(hedef))),
+        ("FFUF (sürətli fuzzing)", hedefli(lambda: ffuf.isle(hedef))),
+        ("WhatWeb (texnologiya aşkarlanması)", hedefli(lambda: whatweb.isle(hedef))),
+        ("WAFW00F (WAF aşkarlanması)", hedefli(lambda: wafw00f.isle(hedef))),
+        ("WPScan (WordPress skanı)", hedefli(lambda: wpscan.isle(hedef))),
     ])
 
 
@@ -190,15 +196,57 @@ def settings_menyu():
         ("Konfiqurasiya", konfiqurasiya),
     ])
 
+# ---------- 6. DNS ----------
+
+def dns_menyu():
+    alt_menyu("DNS (DNSRECON)", [
+        ("dnsrecon (std / axfr / brt / rvl)", hedefli(lambda: dnsrecon.isle(hedef))),
+    ])
+    
+# ---------- 7. SMB (ENUM4LINUX-NG) ----------
+
+def smb_menyu():
+    alt_menyu("SMB (ENUM4LINUX-NG)", [
+        ("enum4linux-ng (hamısı / users / shares / groups / policy / RID)",
+         hedefli(lambda: enum4linux.isle(hedef))),
+    ])
+
+# ---------- 8. BRUTE-FORCE (HYDRA) ----------
+
+def hydra_menyu():
+    alt_menyu("BRUTE-FORCE (HYDRA)", [
+        ("hydra (ssh / ftp / telnet / mysql / smb)", hedefli(lambda: hydra.isle(hedef))),
+    ])
+
+# ---------- 9. ZƏİFLİK AXTARIŞI (SEARCHSPLOIT) ----------
+
+def exploit_menyu():
+    alt_menyu("ZƏİFLİK AXTARIŞI (SEARCHSPLOIT)", [
+        ("searchsploit (Exploit-DB axtarışı)", hedefli(lambda: searchsploit.isle(hedef))),
+    ])
 
 # ---------- Ana menyu ----------
 
 ANA = [
     ("NMAP SCANNER", nmap.ad_siyahisi(), nmap_menyu),
-    ("WEB SCANNER", ["Nikto", "HTTP Header analizi", "SSL/TLS yoxlaması"], web_menyu),
+    ("BRUTE-FORCE (HYDRA)", ["hydra (ssh / ftp / telnet / mysql / smb)"], hydra_menyu),
+    ("WEB SCANNER", [
+    "Nikto", 
+    "HTTP Header analizi", 
+    "SSL/TLS yoxlaması",
+    "SSL/TLS yoxlaması (testssl.sh)",
+    "Gobuster (qovluq axtarışı)", 
+    "FFUF (sürətli fuzzing)", 
+    "WhatWeb (texnologiya aşkarlanması)",
+    "WAFW00F (WAF aşkarlanması)", 
+    "WPScan (WordPress skanı)"], web_menyu),
+    ("ZƏİFLİK AXTARIŞI (SEARCHSPLOIT)", ["searchsploit (Exploit-DB axtarışı)"], exploit_menyu),
+    ("DNS (DNSRECON)", ["dnsrecon (std / axfr / brt / rvl)"], dns_menyu),
+    ("SMB (ENUM4LINUX-NG)", ["enum4linux-ng (hamısı / users / shares / groups / policy / RID)"], smb_menyu),
     ("SQL INJECTION", ["SQLmap", "Database enumeration", "Table enumeration"], sql_menyu),
     ("REPORTS", ["Son skanlar", "Nəticəyə bax", "Hesabat ixracı"], reports_menyu),
     ("SETTINGS", ["Alətlərin yoxlanılması", "Konfiqurasiya"], settings_menyu),
+    
 ]
 
 
