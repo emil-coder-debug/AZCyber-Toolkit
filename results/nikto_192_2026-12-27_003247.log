@@ -1,0 +1,5 @@
+# Nikto ilə veb server zəiflikləri yoxlanılır.
+# nikto -h http://192
+- Nikto v2.6.0
+---------------------------------------------------------------------------
++ [FAIL] Unable to connect to 192:80.
